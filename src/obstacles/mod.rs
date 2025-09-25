@@ -11,6 +11,16 @@ mod aabb;
 pub(crate) mod avian2d;
 #[cfg(feature = "avian3d")]
 pub(crate) mod avian3d;
+
+#[cfg(feature = "rapier3d")]
+pub(crate) mod rapier3d;
+
+#[cfg(any(feature = "avian3d", feature = "rapier3d"))]
+mod parry3d;
+
+#[cfg(all(feature = "avian3d", feature = "rapier3d"))]
+compile_error!("only one of 'avian3d' and 'rapier3d' can be enabled");
+
 pub(crate) mod cached;
 pub(crate) mod primitive;
 
