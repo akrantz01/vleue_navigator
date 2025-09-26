@@ -1,17 +1,9 @@
-use avian3d::{
-    dynamics::rigid_body::Sleeping,
-    parry::{
-        na::{Const, OPoint, Unit, Vector3},
-        query::IntersectResult,
-        shape::{Polyline, TriMesh, TypedShape},
-    },
-    prelude::Collider,
-};
-use bevy::{math::vec3, prelude::*};
+use avian3d::{dynamics::rigid_body::Sleeping, prelude::Collider};
+use bevy::prelude::*;
 
-use crate::{updater::CachableObstacle, world_to_mesh};
+use crate::updater::CachableObstacle;
 
-use super::{ObstacleSource, RESOLUTION, parry3d::InnerObstacleSource};
+use super::{ObstacleSource, parry3d::InnerObstacleSource};
 
 impl ObstacleSource for Collider {
     fn get_polygons(
