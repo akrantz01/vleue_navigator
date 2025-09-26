@@ -45,6 +45,7 @@ optional = true
 
 [dependencies.bevy_rapier3d]
 version = "0.31"
+features = ["dim3"]
 default-features = false
 optional = true
 
