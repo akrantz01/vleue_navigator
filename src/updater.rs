@@ -745,6 +745,11 @@ impl<Obstacle: ObstacleSource, Marker: Component> Plugin
             app.add_observer(crate::obstacles::avian3d::on_sleeping_inserted)
                 .add_observer(crate::obstacles::avian3d::on_sleeping_removed);
         }
+        #[cfg(feature = "rapier2d")]
+        {
+            app.add_observer(crate::obstacles::rapier2d::on_sleeping_inserted)
+                .add_observer(crate::obstacles::rapier2d::on_sleeping_removed);
+        }
         #[cfg(feature = "rapier3d")]
         {
             app.add_observer(crate::obstacles::rapier3d::on_sleeping_inserted)

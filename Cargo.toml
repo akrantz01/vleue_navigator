@@ -37,6 +37,12 @@ version = "0.16.0"
 features = ["bevy_render", "bevy_asset", "bevy_log"]
 default-features = false
 
+[dependencies.bevy_rapier2d]
+version = "0.31"
+features = ["dim2"]
+default-features = false
+optional = true
+
 [dependencies.bevy_rapier3d]
 version = "0.31"
 default-features = false
@@ -81,6 +87,7 @@ debug-with-gizmos = ["bevy/bevy_gizmos"]
 detailed-layers = ["polyanya/detailed-layers"]
 avian2d = ["dep:avian2d"]
 avian3d = ["dep:avian3d"]
+rapier2d = ["dep:bevy_rapier2d"]
 rapier3d = ["dep:bevy_rapier3d"]
 
 [[example]]

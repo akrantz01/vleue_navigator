@@ -12,12 +12,18 @@ pub(crate) mod avian2d;
 #[cfg(feature = "avian3d")]
 pub(crate) mod avian3d;
 
+#[cfg(feature = "rapier2d")]
+pub(crate) mod rapier2d;
 #[cfg(feature = "rapier3d")]
 pub(crate) mod rapier3d;
 
+#[cfg(any(feature = "avian2d", feature = "rapier2d"))]
+pub(crate) mod parry2d;
 #[cfg(any(feature = "avian3d", feature = "rapier3d"))]
-mod parry3d;
+pub(crate) mod parry3d;
 
+#[cfg(all(feature = "avian2d", feature = "rapier2d"))]
+compile_error!("only one of 'avian2d' and 'rapier2d' can be enabled");
 #[cfg(all(feature = "avian3d", feature = "rapier3d"))]
 compile_error!("only one of 'avian3d' and 'rapier3d' can be enabled");
 
